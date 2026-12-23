@@ -234,6 +234,7 @@ These are not three brand names for one algorithm. AptosBFT emphasizes a chained
 | HotStuff | Deterministic commit after the certified-chain rule | Byzantine weight `< 1/3` under partial synchrony for liveness | Leader aggregation and certificates | Leader and pacemaker complexity |
 | Sync HotStuff | Deterministic commit after synchronous waiting and echo rules | Byzantine weight `< 1/2` under the known delay bound | Synchronous echo and wait | Relies on a defensible delay bound |
 | DAG + BFT | Protocol-specific deterministic commit rule | Often Byzantine weight `< 1/3`; protocol dependent | DAG dissemination and ordering evidence | More protocol components |
+| Open Representative Voting (Nano) | Each node cements a transaction after representative votes exceed a quorum of online vote weight (`> 67%` by default)[^10] | Byzantine share of online delegated weight below the quorum margin | Per-account chains (block-lattice); representatives vote on individual transactions rather than producing shared blocks[^10] | Quorum is measured against online weight, so representative uptime and delegation concentration matter |
 
 ## **Worked Example: Why a Quorum Certificate Matters**
 
@@ -637,3 +638,4 @@ No protocol is unconditionally "faster consensus." Each result depends on its ne
 [^7]: CometBFT Documentation. "Byzantine Consensus Algorithm." <https://docs.cometbft.com/v0.37/spec/consensus/consensus>.
 [^8]: CometBFT Documentation. "ABCI 2.0." <https://docs.cometbft.com/main/spec/abci/>.
 [^9]: Danezis, George, et al. "Mysticeti: Reaching the Latency Limits with Uncertified DAGs." <https://docs.sui.io/paper/mysticeti.pdf>.
+[^10]: Nano Documentation. "Protocol Design: ORV Consensus." <https://docs.nano.org/protocol-design/orv-consensus/>. Accessed 2026-12-23.
